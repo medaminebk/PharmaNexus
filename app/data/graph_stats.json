@@ -1,0 +1,76 @@
+{
+  "nodes": 27888,
+  "edges": 608434,
+  "node_types": {
+    "Gene": 17530,
+    "Side Effect": 5701,
+    "Pathway": 1822,
+    "Compound": 1541,
+    "Symptom": 415,
+    "Anatomy": 398,
+    "Pharmacologic Class": 345,
+    "Disease": 136
+  },
+  "relations": {
+    "GiG (interacts)": 147164,
+    "CiC (interacts (DDI))": 142386,
+    "CcSE (causes)": 138944,
+    "GpPW (participates)": 84372,
+    "CdG (downregulates)": 21102,
+    "CuG (upregulates)": 18756,
+    "DaG (associates)": 12623,
+    "CbG (binds)": 11571,
+    "DuG (upregulates)": 7731,
+    "DdG (downregulates)": 7623,
+    "CrC (resembles)": 6486,
+    "DlA (localizes)": 3602,
+    "DpS (presents)": 3357,
+    "PCiC (includes)": 1029,
+    "CtD (treats)": 755,
+    "DrD (resembles)": 543,
+    "CpD (palliates)": 390
+  },
+  "density": 0.0015587453677750102,
+  "mean_degree": 43.46873092651367,
+  "median_degree": 10.0,
+  "connected_components": 1,
+  "largest_component_share": 1.0,
+  "mean_degree_by_type": {
+    "Anatomy": 9.050251007080078,
+    "Compound": 315.572998046875,
+    "Disease": 271.25,
+    "Gene": 26.113178253173828,
+    "Pathway": 46.30735397338867,
+    "Pharmacologic Class": 2.9826087951660156,
+    "Side Effect": 24.371864318847656,
+    "Symptom": 8.089156150817871
+  },
+  "drug_network": {
+    "nodes": 1443,
+    "edges": 105110,
+    "communities": 24,
+    "modularity": 0.24578222237244776,
+    "NMI_vs_pharmacologic_class": 0.46058493046504995
+  },
+  "disease_network": {
+    "nodes": 131,
+    "edges": 1140,
+    "communities": 6,
+    "modularity": 0.4736395822183744
+  },
+  "shortest_path": {
+    "treats_mean": 2.1695364238410595,
+    "random_mean": 2.7841059602649008,
+    "treats_dist": {
+      "2": 627,
+      "3": 128
+    },
+    "random_dist": {
+      "1": 2,
+      "2": 235,
+      "3": 447,
+      "4": 66,
+      "5": 5
+    }
+  }
+}

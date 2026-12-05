@@ -1,0 +1,112 @@
+1
+00:00:00,000 --> 00:00:05,014
+PharmaNexus : repositionnement de médicaments et interactions médicamenteuses par graphe de connaissances
+
+2
+00:00:05,014 --> 00:00:11,032
+L'outil propose de nouveaux usages pour des médicaments existants, détecte les combinaisons à risque, et explique chaque prédiction
+
+3
+00:00:11,032 --> 00:00:16,548
+Les données : Hetionet + DrugBank, fusionnés en un graphe de 27 888 nœuds et 608 434 liens
+
+4
+00:00:17,865 --> 00:00:23,367
+Le schéma du graphe : médicaments, maladies, gènes, effets secondaires, voies biologiques, symptômes…
+
+5
+00:00:24,633 --> 00:00:29,642
+Les résultats principaux, mesurés sur des liens cachés pendant l'entraînement
+
+6
+00:00:30,929 --> 00:00:34,947
+La barre de gauche donne accès aux quatre fonctionnalités de l'application
+
+7
+00:00:37,522 --> 00:00:42,531
+1) Explorer le graphe : on cherche une entité, ici le médicament Metformine
+
+8
+00:00:42,531 --> 00:00:48,042
+Le graphique montre ses voisins par type de relation : cibles, maladies traitées, effets secondaires…
+
+9
+00:00:49,395 --> 00:00:54,401
+Le réseau est interactif : on peut zoomer et déplacer les nœuds
+
+10
+00:00:56,464 --> 00:01:01,482
+Onglet Structure : distribution des degrés et distance entre médicaments et maladies
+
+11
+00:01:01,482 --> 00:01:08,495
+Un médicament et la maladie qu'il traite sont plus proches dans le graphe que deux nœuds au hasard : c'est ce signal que les modèles exploitent
+
+12
+00:01:10,178 --> 00:01:16,697
+Onglet Communautés : l'algorithme de Louvain regroupe les médicaments par mécanisme, sans connaître leur classe
+
+13
+00:01:19,279 --> 00:01:25,796
+2) Repositionnement : on choisit une maladie, ici l'hypertension, et le modèle classe les 1 541 médicaments
+
+14
+00:01:27,130 --> 00:01:34,648
+Les traitements déjà connus sont masqués. Les lignes ✅ sont de vrais traitements cachés pendant l'entraînement… et retrouvés par le modèle
+
+15
+00:01:34,648 --> 00:01:39,666
+Les lignes 🆕 sont de nouvelles hypothèses à vérifier dans la littérature
+
+16
+00:01:40,992 --> 00:01:47,508
+« Pourquoi ce médicament ? » : l'application liste les chemins du graphe qui relient le médicament à la maladie
+
+17
+00:01:48,828 --> 00:01:55,341
+Un lien spécifique (une cible rare partagée) pèse plus qu'un lien générique : l'explication est lisible par un expert
+
+18
+00:01:57,912 --> 00:02:03,929
+On peut aussi partir d'un médicament (ici la Metformine) et chercher de nouvelles maladies à traiter
+
+19
+00:02:07,060 --> 00:02:13,571
+3) Interactions : on saisit une liste de médicaments, par exemple warfarine, aspirine, fluconazole, simvastatine, metformine
+
+20
+00:02:14,899 --> 00:02:22,408
+Chaque paire est classée : 🔴 interaction connue (avec la description DrugBank), 🟠 risque prédit, ou 🟢 pas d'interaction attendue
+
+21
+00:02:23,777 --> 00:02:29,293
+Le graphe des interactions de la liste, puis l'explication par chemins pour une paire choisie
+
+22
+00:02:31,360 --> 00:02:37,378
+Deuxième onglet : les nouveaux partenaires d'interaction prédits pour un médicament, ici la warfarine
+
+23
+00:02:39,943 --> 00:02:44,959
+4) Évaluation : 8 approches comparées sur des liens cachés avant l'entraînement
+
+24
+00:02:44,959 --> 00:02:51,978
+Heuristiques de chemins, plongements PyKEEN (TransE, DistMult, RotatE), réseau de neurones de graphe R-GCN, modèle hybride et ensemble
+
+25
+00:02:51,978 --> 00:02:57,996
+Le modèle hybride apprend le poids de chaque type de chemin biologique : il obtient le meilleur classement
+
+26
+00:02:59,331 --> 00:03:03,843
+Courbes ROC et précision-rappel sur le jeu de test
+
+27
+00:03:06,410 --> 00:03:11,423
+Pour les interactions médicamenteuses, l'hybride atteint une AUROC de 0,990
+
+28
+00:03:13,992 --> 00:03:19,005
+PharmaNexus : des hypothèses expliquées pour la recherche, pas un avis médical. Merci !
+
